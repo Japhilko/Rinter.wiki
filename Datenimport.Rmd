@@ -204,12 +204,14 @@ z <- import("mtcars.dta")
 
 - [rio: A Swiss-Army Knife for Data I/O](https://cran.r-project.org/web/packages/rio/README.html)
 
+<!--
 ## Datenmanagement ähnlich wie in SPSS oder Stata
 
 ```{r,eval=F}
 install.packages("Rz")
 library(Rz)
 ```
+-->
 
 ## [Weitere Alternative Rcmdr](https://cran.r-project.org/web/packages/Rcmdr/index.html)
 

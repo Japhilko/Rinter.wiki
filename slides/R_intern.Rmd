@@ -10,7 +10,7 @@ output:
     fig_caption: false
 ---
 
-```{r setup, include=FALSE}
+```{r, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
@@ -27,4 +27,30 @@ knitr::opts_chunk$set(echo = TRUE)
 ## Wie bekommt man Hilfe
 
 ```{r child = '../Hilfe.Rmd'}
+```
+
+## Modularer Aufbau
+
+```{r child = '../R-Pakete.Rmd'}
+```
+
+
+## Datenexport
+
+```{r child = '../Datenexport.Rmd'}
+```
+
+## Datenimport
+
+```{r child = '../Datenimport.Rmd'}
+```
+
+## Datenaufbereitung
+
+```{r child = '../Datenaufbereitung.Rmd'}
+```
+
+## Basisgrafiken
+
+```{r child = '../Basisgrafiken.Rmd'}
 ```
