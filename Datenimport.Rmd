@@ -77,6 +77,14 @@ Bei Windows ist es wichtig Slashs anstelle von Backslashs zu verwenden.
 
 ![](https://github.com/Japhilko/IntroR/raw/master/2017/slides/figure/SetWD.png)
 
+## Die Gesis Panel Daten
+
+![](https://www.questback.com/de/assets/images/content/gesis_panel_logo_web.jpg)
+
+- [Gesis Panel Campus File](http://www.gesis.org/gesis-panel/data/gesis-panel-campus-file/)
+
+- [Codebuch für die Gesis Panel Daten im DBK](https://dbk.gesis.org/dbksearch/SDesc2.asp?ll=10&notabs=&af=&nf=&search=gesis%20panel&search2=&db=D&no=5665)
+
 ## Import von Excel-Daten
 
 -  `library(foreign)` ist für den Import von fremden Datenformaten nötig
