@@ -1,122 +1,239 @@
-[Wo sind die Routinen enthalten](https://stats.idre.ucla.edu/r/seminars/intro/)
--------------------------------------------------------------------------------
+Datenimport
+-----------
 
--   Viele Funktionen sind im Basis-R enthalten
--   Viele spezifische Funktionen sind in zusätzlichen Bibliotheken
-    integriert
--   R kann modular erweitert werden durch sog. packages bzw. libraries
--   Auf CRAN werden die wichtigsten packages gehostet (im Moment 10430)
--   Weitergehende Pakete finden sich z.B. bei
-    [bioconductor](www.bioconductor.org)
+![](https://github.com/Japhilko/IntroR/raw/master/2017/slides/figure/Datenimport.PNG)
 
-Übersicht R-Pakete
-------------------
+Dateiformate in R
+-----------------
 
-![](https://raw.githubusercontent.com/Japhilko/IntroR/master/2017/slides/figure/Packages.PNG)
+-   Von R werden quelloffene, nicht-proprietÃ¤re Formate bevorzugt
+-   Es kÃ¶nnen aber auch Formate von anderen Statistik Software Paketen
+    eingelesen werden
+-   R-user speichern Objekte gerne in sog. Workspaces ab
+-   Auch hier jedoch gilt: (fast) alles andere ist mÃ¶glich
 
-Installation
-------------
+Formate - base package
+----------------------
 
-    install.packages("lme4")
+R unterstÃ¼tzt von Haus aus schon einige wichtige Formate:
 
-    library(lme4)
+-   CSV (Comma Separated Values): `read.csv()`
+-   FWF (Fixed With Format): `read.fwf()`
+-   Tab-getrennte Werte: `read.delim()`
 
-Installation von Paketen mit RStudio
-------------------------------------
+Datenimport leicht gemacht mit Rstudio
+--------------------------------------
 
-![](https://github.com/Japhilko/IntroR/blob/master/2017/slides/figure/PaketeRstudio.PNG?raw=true)
+![Import
+Button](https://i1.wp.com/thepracticalr.files.wordpress.com/2017/01/rstudio-old-import.png?w=456&ssl=1)
 
-Vorhandene Pakete und Installation
-----------------------------------
+CSV aus dem Web einladen
+------------------------
 
-![](https://github.com/Japhilko/IntroR/blob/master/2017/slides/figure/packages3.PNG?raw=true)
+-   Datensatz:
 
-Übersicht viele nützliche Pakete:
----------------------------------
+<https://data.montgomerycountymd.gov/api/views/6rqk-pdub/rows.csv?accessType=DOWNLOAD>
 
--   Luhmann - [Tabelle mit vielen nützlichen
-    Paketen](http://www.beltz.de/fileadmin/beltz/downloads/OnlinematerialienPVU/28090_Luhmann/Verwendete%20Pakete.pdf)
+-   [Datenimport mit
+    Rstudio](https://support.rstudio.com/hc/en-us/articles/218611977-Importing-Data-with-RStudio)
 
-Weitere interessante Pakete:
+![](https://github.com/Japhilko/RInterfaces/raw/master/slides/figure/ImportCSVPNG.PNG)
 
--   Paket für den Import/Export -
-    [foreign](http://cran.r-project.org/web/packages/foreign/foreign.pdf)
-
--   [Pakete für Survey
-    Sampling](http://iase-web.org/documents/papers/icots8/ICOTS8_4J1_TILLE.pdf)
-
--   `xtable` Paket für die Integration von Latex und R ([xtable
-    Galerie](http://cran.r-project.org/web/packages/xtable/vignettes/xtableGallery.pdf))
-
--   [Paket zur Erzeugung von
-    Dummies](http://cran.r-project.org/web/packages/dummies/dummies.pdf)
-
--   [Multivariate
-    Normalverteilung](http://cran.r-project.org/web/packages/mvtnorm/index.html)
-
--   [Paket für Karten](http://www.r-bloggers.com/tag/maptools/)
-
-Pakete installieren
+Der Arbeitsspeicher
 -------------------
 
-### Pakete von CRAN Server installieren
+So findet man heraus, in welchem Verzeichnis man sich gerade befindet
 
-    install.packages("lme4")
+    getwd()
 
-### Pakete von Bioconductor Server installieren
+So kann man das Arbeitsverzeichnis Ã¤ndern:
 
-    source("https://bioconductor.org/biocLite.R")
-    biocLite(c("GenomicFeatures", "AnnotationDbi"))
+Man erzeugt ein Objekt in dem man den Pfad abspeichert:
 
-### Pakete von Github installieren
+    main.path <- "C:/" # Beispiel fÃ¼r Windows
+    main.path <- "/users/Name/" # Beispiel fÃ¼r Mac
+    main.path <- "/home/user/" # Beispiel fÃ¼r Linux
 
-    install.packages("devtools")
-    library(devtools)
+Und Ã¤ndert dann den Pfad mit setwd()
 
-    install_github("hadley/ggplot2")
+    setwd(main.path)
 
-Wie bekomme ich einen Überblick
--------------------------------
+Bei Windows ist es wichtig Slashs anstelle von Backslashs zu verwenden.
 
--   [Pakete entdecken, die neulich auf CRAN hochgeladen
-    wurden](https://mran.microsoft.com/packages/)
+Alternative - Arbeitsspeicher
+-----------------------------
 
--   [Pakete die in letzter Zeit von CRAN heruntergeladen
-    wurden](https://gallery.shinyapps.io/cran-gauge/)
+![](https://github.com/Japhilko/IntroR/raw/master/2017/slides/figure/SetWD.png)
 
--   [Quick-list nützlicher
-    Pakete](https://support.rstudio.com/hc/en-us/articles/201057987-Quick-list-of-useful-R-packages)
+Die Gesis Panel Daten
+---------------------
 
--   [Beste Pakete für Datenbearbeitung und
-    Analyse](http://www.computerworld.com/article/2921176/business-intelligence/great-r-packages-for-data-import-wrangling-visualization.html)
+![](https://www.questback.com/de/assets/images/content/gesis_panel_logo_web.jpg)
 
--   [Die 50 meist genutzten
-    Pakete](https://www.r-bloggers.com/the-50-most-used-r-packages/)
+-   [Gesis Panel Campus
+    File](http://www.gesis.org/gesis-panel/data/gesis-panel-campus-file/)
 
-CRAN Task Views
----------------
+-   [Codebuch fÃ¼r die Gesis Panel Daten im
+    DBK](https://dbk.gesis.org/dbksearch/SDesc2.asp?ll=10&notabs=&af=&nf=&search=gesis%20panel&search2=&db=D&no=5665)
 
--   Zu einigen Themen sind alle Möglichkeiten in R zusammengestellt.
-    ([Übersicht der Task Views](https://cran.r-project.org/web/views/))
--   Zur Zeit gibt es 35 Task Views
--   [Alle Pakete eines Task Views können mit folgendem Befehl
-    installiert werden:](https://mran.microsoft.com/rpackages/)
+Import von Excel-Daten
+----------------------
+
+-   `library(foreign)` ist fÃ¼r den Import von fremden Datenformaten
+    nÃ¶tig
+-   Wenn Excel-Daten vorliegen - als .csv abspeichern
+-   Dann kann `read.csv()` genutzt werden um die Daten einzulesen.
+-   Bei Deutschen Daten kann es sein, dass man `read.csv2()` wegen der
+    Komma-Separierung braucht.
 
 <!-- -->
 
-    install.packages("ctv")
-    library("ctv")
-    install.views("Bayesian")
+    library(foreign)
+    ?read.csv
+    ?read.csv2
 
-![](https://raw.githubusercontent.com/Japhilko/IntroR/master/2017/slides/figure/CRANtaskViews.PNG)
+CSV Dateien einlesen
+--------------------
 
-Aufgabe - Zusatzpakete
+ZunÃ¤chst muss das Arbeitsverzeichnis gesetzt werden, in dem sich die
+Daten befinden:
+
+    Dat <- read.csv("schuldaten_export.csv")
+
+Wenn es sich um Deutsche Daten handelt:
+
+    Dat <- read.csv2("schuldaten_export.csv")
+
+Das Paket `readr`
+-----------------
+
+    install.packages("readr")
+
+    library(readr)
+
+-   [`readr` auf dem Rstudio
+    Blogg](https://blog.rstudio.org/2015/10/28/readr-0-2-0/)
+
+Import von Excel-Daten
 ----------------------
 
-Gehen Sie auf <https://cran.r-project.org/> und suchen Sie in dem
-Bereich, wo die Pakete vorgestellt werden, nach Paketen,...
+-   `library(readr)` ist fÃ¼r den Import von fremden Datenformaten
+    hilfreich
+-   Wenn Excel-Daten vorliegen - als .csv abspeichern
 
--   die für die deskriptive Datenanalyse geeignet sind.
--   um Regressionen zu berechnen
--   um fremde Datensätze einzulesen (z.B. SPSS-Daten)
--   um mit großen Datenmengen umzugehen
+<!-- -->
+
+    url <- "https://raw.githubusercontent.com/Japhilko/
+    GeoData/master/2015/data/whcSites.csv"
+
+    whcSites <- read.csv(url) 
+
+Der Beispieldatensatz
+---------------------
+
+    head(data.frame(whcSites$name_en,whcSites$category))
+
+    ##                                                      whcSites.name_en
+    ## 1 Cultural Landscape and Archaeological Remains of the Bamiyan Valley
+    ## 2                           Minaret and Archaeological Remains of Jam
+    ## 3                          Historic Centres of Berat and Gjirokastra 
+    ## 4                                                             Butrint
+    ## 5                                             Al Qal'a of Beni Hammad
+    ## 6                                                        M'Zab Valley
+    ##   whcSites.category
+    ## 1          Cultural
+    ## 2          Cultural
+    ## 3          Cultural
+    ## 4          Cultural
+    ## 5          Cultural
+    ## 6          Cultural
+
+Das Paket `haven`
+-----------------
+
+> Import and Export 'SPSS', 'Stata' and 'SAS' Files
+
+    install.packages("haven")
+
+    library(haven)
+
+-   [Das R-Paket `haven` auf dem Rstudio
+    Blogg](https://blog.rstudio.org/2016/10/04/haven-1-0-0/)
+
+SPSS Dateien einlesen
+---------------------
+
+-   ZunÃ¤chst muss wieder der Pfad zum Arbeitsverzeichnis
+    angeben werden.
+-   SPSS-Dateien kÃ¶nnen auch direkt aus dem Internet geladen werden:
+
+<!-- -->
+
+    library(haven)
+    mtcars <- read_sav(
+    "https://github.com/Japhilko/RInterfaces/raw/master/
+    data/mtcars.sav")
+
+`foreign` kann ebenfalls zum Import genutzt werden
+--------------------------------------------------
+
+    library(foreign)
+    link<- "http://www.statistik.at/web_de/static/
+    mz_2013_sds_-_datensatz_080469.sav"
+
+    ?read.spss
+    Dat <- read.spss(link,to.data.frame=T)
+
+stata Dateien einlesen
+----------------------
+
+    library(haven)
+    oecd <- read_dta("https://github.com/Japhilko/IntroR/
+                     raw/master/2017/data/oecd.dta")
+
+-   EinfÃ¼hrung in Import mit R
+    ([is.R](http://is-r.tumblr.com/post/37181850668/reading-writing-stata-dta-files-with-foreign))
+
+[Das Paket `rio`](https://cran.r-project.org/web/packages/rio/vignettes/rio.html)
+---------------------------------------------------------------------------------
+
+    install.packages("rio")
+
+    library("rio")
+    x <- import("mtcars.csv")
+    y <- import("mtcars.rds")
+    z <- import("mtcars.dta")
+
+-   [rio: A Swiss-Army Knife for Data
+    I/O](https://cran.r-project.org/web/packages/rio/README.html)
+
+<!--
+## Datenmanagement Ã¤hnlich wie in SPSS oder Stata
+
+
+```r
+install.packages("Rz")
+library(Rz)
+```
+-->
+[Weitere Alternative Rcmdr](https://cran.r-project.org/web/packages/Rcmdr/index.html)
+-------------------------------------------------------------------------------------
+
+    install.packages("Rcmdr")
+
+-   [Funktioniert auch mit Rstudio](http://www.rcommander.com/)
+
+<!-- -->
+
+    library(Rcmdr)
+
+![](https://github.com/Japhilko/IntroR/raw/master/2017/slides/figure/Rcommander.PNG)
+
+Aufgabe
+-------
+
+-   Gehen Sie auf meine Github Seite
+
+<https://github.com/Japhilko/RSocialScience/tree/master/data>
+
+-   Importieren Sie den Datensatz `GPanel.dta`

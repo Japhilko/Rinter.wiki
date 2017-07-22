@@ -1,149 +1,310 @@
-Pluspunkte von R
-----------------
+Ein Plot sagt mehr als 1000 Worte
+---------------------------------
 
--   Als Weg kreativ zu sein ...
--   [Graphiken](http://www.sr.bham.ac.uk/~ajrs/R/r-gallery.html),
-    Graphiken, Graphiken
--   In Kombination mit anderen Programmen nutzbar
--   Zur Verbindung von Datenstrukturen
--   Zum Automatisieren
--   Um die Intelligenz anderer Leute zu nutzen ;-)
--   ...
+-   Grafisch gestÃ¼tzte Datenanalyse ist toll
+-   Gute Plots kÃ¶nnen zu einem besseren VerstÃ¤ndnis beitragen
+-   Einen Plot zu generieren geht schnell
+-   Einen guten Plot zu machen kann sehr lange dauern
+-   Mit R Plots zu generieren macht SpaÃŸ
+-   Mit R erstellte Plots haben hohe QualitÃ¤t
+-   Fast jeder Plottyp wird von R unterstÃ¼tzt
+-   R kennt eine groÃŸe Menge an Exportformaten fÃ¼r Grafiken
 
-Gründe
-------
+Plot ist nicht gleich Plot
+--------------------------
 
--   R ist [frei verfügbar](https://www.r-project.org/). Es kann umsonst
-    [runtergeladen](http://www.inside-r.org/why-use-r) werden.
--   R ist eine Skriptsprache / [Popularität von
-    R](http://blog.revolutionanalytics.com/popularity/)
+-   Bereits das base Package bringt eine groÃŸe Menge von Plot
+    Funktionen mit
+-   Das lattice Packet erweitert dessen FunktionalitÃ¤t
+-   Eine weit Ã¼ber diese EinfÃ¼hrung hinausgehende Ãœbersicht findet
+    sich in Murrell, P (2006): R Graphics.
 
-![](http://d287f0h5fel5hu.cloudfront.net/blog/wp-content/uploads/2013/06/bar-learn-r-img11.png)
+Task View zu Thema [Graphiken](https://cran.r-project.org/web/views/Graphics.html)
+----------------------------------------------------------------------------------
 
-[Modularer Aufbau](http://stats.idre.ucla.edu/r/seminars/intro/)
-----------------------------------------------------------------
+![](https://github.com/Japhilko/IntroR/raw/master/2017/slides/figure/TaskViewGraphics.PNG)
 
-![](http://revolution-computing.typepad.com/.a/6a010534b1db25970b01bb086253c2970d-500wi)
+Datensatz
+---------
 
-[Viel genutzte Pakete](https://gallery.shinyapps.io/cran-gauge/)
-----------------------------------------------------------------
+    library(mlmRev)
+    data(Chem97)
 
-![](https://github.com/Japhilko/IntroR/raw/master/2017/slides/figure/CRANdownloads.PNG)
+-   \[lea\] Local Education Authority - a factor
+-   \[school\] School identifier - a factor
+-   \[student\] Student identifier - a factor
+-   \[score\] Point score on A-level Chemistry in 1997
+-   \[gender\] Student's gender
+-   \[age\] Age in month, centred at 222 months or 18.5 years
+-   \[gcsescore\] Average GCSE score of individual.
+-   \[gcsecnt\] Average GCSE score of individual, centered at mean.
 
-Organisation des Kurses
------------------------
+Histogramm - Die Funktion hist()
+--------------------------------
 
--   Unterlagen sind komplett auf Github hinterlegt, damit man den Kurs
-    gleich mitverfolgen kann (mehr dazu gleich)
--   Es werden viele verschiedene kleine Beispieldatensätze verwendet um
-    spezifische Dinge zu zeigen
--   Alle Funktionen in R sind mit diesen kleinen Beispielen hinterlegt
--   An geeigneten Stellen verwende ich auch
-    größere (sozialwissenschaftliche) Datensätze
+Wir erstellen ein Histogramm der Variable gcsescore:
 
-Dem Kurs folgen
----------------
+    ?hist
 
--   <https://japhilko.github.io/RSocialScience/>
+    hist(Chem97$gcsescore)
 
-![](https://raw.githubusercontent.com/Japhilko/RSocialScience/master/slides/figure/HP_RSocialscience.PNG)
+![](D:\GESIS\Workshops\Rinter.wiki\Intro_files/figure-markdown_strict/unnamed-chunk-4-1.png)
 
-Komplette Foliensätze
----------------------
+Graphik speichern
+-----------------
 
-Die kompletten Foliensätze kann man hier herunterladen:
+-   Mit dem button Export in Rstudio kann man die Grafik speichern.
 
--   Teil 1 - [Von der Einführung bis Graphiken mit
-    `lattice`](https://github.com/Japhilko/RSocialScience/blob/master/slides/RSocialScience1.pdf)
--   Teil 2 - [Von den Paketen ggplot2 und ggmap bis zu
-    Mehrebenenmodellen](https://github.com/Japhilko/RSocialScience/blob/master/slides/RSocialScience2.pdf)
--   Teil 3 - [Die Arbeitsorganisation mit Rstudio und
-    Rmarkdown](https://github.com/Japhilko/RSocialScience/blob/master/slides/RSocialScience3.pdf)
--   Teil 4 - [Präsentationen, Dashboards, Notebooks und
-    Interaktivität](https://github.com/Japhilko/RSocialScience/blob/master/slides/RSocialScience4.pdf)
+![](https://raw.githubusercontent.com/Japhilko/IntroR/master/2017/slides/figure/GraphikSpeichern.PNG)
 
-Der R-code
-----------
+Befehl um Graphik zu speichern
+------------------------------
 
--   Den R-code kann man direkt in die R-Konsole kopieren und ausführen.
--   Begleitend zu den Folien wird meistens auch jeweils ein
-    R-File angeboten.
--   Der R-code befindet sich in folgendem Ordner:
-
-<https://github.com/Japhilko/RSocialScience/tree/master/code>
-
-Daten herunterladen
--------------------
-
--   Vereinzelt sind auch Datensätze vorhanden.
-
--   `.csv` Dateien können direkt von R eingelesen werden (wie das geht,
-    werde ich noch zeigen).
-
--   Wenn die `.csv` Dateien heruntergeladen werden sollen - den Raw
-    Button verwenden.
-
--   Alle anderen Dateien (bspw. `.RData`) auch mittels Raw
-    Button herunterladen.
-
-Ausdrucken
-----------
-
--   Zum Ausdrucken eignen sich die pdf-Dateien am besten.
-
--   Diese können mit dem Raw Button heruntergeladen werden.
-
-### Raw Button bei Github
-
-![Raw Button zum
-Download](https://raw.githubusercontent.com/Japhilko/GeoData/master/2016/slides/figure/GithubDownload.bmp)
-
-Basis R ...
------------
-
--   Wenn man nur R herunterlädt und installiert, sieht das so aus:
--   So habe ich bis 2012 mit R gearbeitet.
-
-![](http://i1.wp.com/www.rensenieuwenhuis.nl/wp-content/uploads/2008/11/2-r.jpg)
-
-... und Rstudio
----------------
-
--   Rstudio bietet Heute sehr viel Unterstützung:
--   und macht einige Themen dieses Workshops erst möglich
-
-![](http://rprogramming.net/wp-content/uploads/2012/10/RStudio-Screenshot.png)
-
-Aufgabe - Vorbereitung
-----------------------
-
--   Prüfen Sie, ob eine Version von R auf Rechner installiert ist.
--   Falls dies nicht der Fall ist, laden Sie [R](r-project.org) runter
-    und installieren Sie R.
--   Prüfen Sie, ob Rstudio installiert ist.
--   Falls nicht - [Installieren](http://www.rstudio.com/) sie Rstudio.
--   Laden Sie die R-Skripte von meinem GitHub-Account
--   Erstellen Sie ein erstes Script und finden Sie das Datum mit dem
-    Befehl `date()` und die R-version mit `sessionInfo()` heraus.
+-   Alternativ auch bspw. mit den Befehlen `png`, `pdf` oder `jpeg`
 
 <!-- -->
 
-    ## [1] "Wed Jul 05 17:07:24 2017"
+    png("Histogramm.png")
+    hist(Chem97$gcsescore)
+    dev.off()
 
-    ## R version 3.3.3 (2017-03-06)
-    ## Platform: x86_64-w64-mingw32/x64 (64-bit)
-    ## Running under: Windows 7 x64 (build 7601) Service Pack 1
-    ## 
-    ## locale:
-    ## [1] LC_COLLATE=German_Germany.1252  LC_CTYPE=German_Germany.1252   
-    ## [3] LC_MONETARY=German_Germany.1252 LC_NUMERIC=C                   
-    ## [5] LC_TIME=German_Germany.1252    
-    ## 
-    ## attached base packages:
-    ## [1] stats     graphics  grDevices utils     datasets  methods   base     
-    ## 
-    ## loaded via a namespace (and not attached):
-    ##  [1] backports_1.0.5 magrittr_1.5    rprojroot_1.2   tools_3.3.3    
-    ##  [5] htmltools_0.3.6 yaml_2.1.14     Rcpp_0.12.10    stringi_1.1.1  
-    ##  [9] rmarkdown_1.5   knitr_1.15.20   stringr_1.2.0   digest_0.6.12  
-    ## [13] evaluate_0.10
+Histogramme
+-----------
+
+-   Die Funktion `hist()` plottet ein Histogramm der Daten
+-   Der Funktion muss mindestens ein Beobachtungsvektor Ã¼bergeben
+    werden
+-   `hist()` hat noch sehr viel mehr Argumente, die alle (sinnvolle)
+    default values haben
+
+<table>
+<thead>
+<tr class="header">
+<th align="left">Argument</th>
+<th align="left">Bedeutung</th>
+<th align="left">Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">main</td>
+<td align="left">Ãœberschrift</td>
+<td align="left">main=&quot;Hallo Welt&quot;</td>
+</tr>
+<tr class="even">
+<td align="left">xlab</td>
+<td align="left">x-Achsenbeschriftung</td>
+<td align="left">xlab=&quot;x-Werte&quot;</td>
+</tr>
+<tr class="odd">
+<td align="left">ylab</td>
+<td align="left">y-Achsenbeschriftung</td>
+<td align="left">ylab=&quot;y-Werte&quot;</td>
+</tr>
+<tr class="even">
+<td align="left">col</td>
+<td align="left">Farbe</td>
+<td align="left">col=&quot;blue&quot;</td>
+</tr>
+</tbody>
+</table>
+
+Histogramm
+----------
+
+    hist(Chem97$gcsescore,col="blue",
+         main="Hallo Welt",ylab="y-Werte", xlab="x-Werte")
+
+![](D:\GESIS\Workshops\Rinter.wiki\Intro_files/figure-markdown_strict/unnamed-chunk-6-1.png)
+
+Weitere Argumente:
+
+    ?plot
+    # oder
+    ?par
+
+Barplot
+-------
+
+-   Die Funktion `barplot()` erzeugt aus einer HÃ¤ufigkeitstabelle einen
+    Barplot
+-   Ist das Ã¼bergebene Tabellen-Objekt zweidimensional wird ein
+    bedingter Barplot erstellt
+
+<!-- -->
+
+    tabScore <- table(Chem97$score)
+
+    barplot(tabScore)
+
+Barplots und barcharts
+----------------------
+
+    barplot(tabScore)
+
+![](D:\GESIS\Workshops\Rinter.wiki\Intro_files/figure-markdown_strict/unnamed-chunk-10-1.png)
+
+Mehr Farben:
+------------
+
+    barplot(tabScore,col=rgb(0,0,1))
+
+![](D:\GESIS\Workshops\Rinter.wiki\Intro_files/figure-markdown_strict/unnamed-chunk-11-1.png)
+
+GrÃ¼ne Farbe
+------------
+
+    barplot(tabScore,col=rgb(0,1,0))
+
+![](D:\GESIS\Workshops\Rinter.wiki\Intro_files/figure-markdown_strict/unnamed-chunk-12-1.png)
+
+Rote Farbe
+----------
+
+    barplot(tabScore,col=rgb(1,0,0))
+
+![](D:\GESIS\Workshops\Rinter.wiki\Intro_files/figure-markdown_strict/unnamed-chunk-13-1.png)
+
+Transparent
+-----------
+
+    barplot(tabScore,col=rgb(1,0,0,.3))
+
+![](D:\GESIS\Workshops\Rinter.wiki\Intro_files/figure-markdown_strict/unnamed-chunk-14-1.png)
+
+Scatterplots
+------------
+
+-   Ein einfacher two-way Scatterplot kann mit der Funktion plot()
+    erstellt werden
+-   plot() muss mindestens ein x und ein y Beobachtungsvektor Ã¼bergeben
+    werden
+-   Um die Farbe der Plot-Symbole anzupassen gibt es die Option col
+    (Farbe als character oder numerisch)
+-   Die Plot-Symbole selbst kÃ¶nnen mit pch (plotting character)
+    angepasst werden (character oder numerisch)
+-   Die Achenbeschriftungen (labels) werden mit xlab und ylab definiert
+
+Beispieldaten fÃ¼r Scatterplot
+------------------------------
+
+    x <- runif(100)
+    y <- runif(100)
+
+Einfacher Scatterplot
+---------------------
+
+    plot(x,y)
+
+![](D:\GESIS\Workshops\Rinter.wiki\Intro_files/figure-markdown_strict/unnamed-chunk-16-1.png)
+
+Einfacher Scatterplot II
+------------------------
+
+    plot(x,y,pch=20)
+
+![](D:\GESIS\Workshops\Rinter.wiki\Intro_files/figure-markdown_strict/unnamed-chunk-17-1.png)
+
+Einfacher Scatterplot III
+-------------------------
+
+    plot(x,y,pch=20)
+
+![](D:\GESIS\Workshops\Rinter.wiki\Intro_files/figure-markdown_strict/unnamed-chunk-18-1.png)
+
+Boxplot
+-------
+
+-   Einen einfachen Boxplot erstellt man mit `boxplot()`
+-   Auch `boxplot()` muss mindestens ein Beobachtungsvektor Ã¼bergeben
+    werden
+
+<!-- -->
+
+    ?boxplot
+
+Horizontaler Boxplot
+--------------------
+
+    boxplot(Chem97$gcsescore,
+    horizontal=TRUE)
+
+![](D:\GESIS\Workshops\Rinter.wiki\Intro_files/figure-markdown_strict/unnamed-chunk-20-1.png)
+
+-   [ErklÃ¤rung zu
+    Boxplots](http://edoc.hu-berlin.de/dissertationen/gruenwald-andreas-2005-01-17/HTML/chapter2.html)
+
+Gruppierte Boxplots
+-------------------
+
+-   Ein sehr einfacher Weg, einen ersten Eindruck Ã¼ber bedingte
+    Verteilungen zu bekommen ist Ã¼ber sog. Gruppierte notched Boxplots
+-   Dazu muss der Funktion `boxplot()` ein sog. Formel-Objekt Ã¼bergeben
+    werden
+-   Die bedingende Variable steht dabei auf der rechten Seite einer
+    Tilde
+
+Beispiel grupierter Boxplot
+---------------------------
+
+    boxplot(Chem97$gcsescore~Chem97$gender)
+
+![](D:\GESIS\Workshops\Rinter.wiki\Intro_files/figure-markdown_strict/unnamed-chunk-21-1.png)
+
+Alternativen zu Boxplot
+-----------------------
+
+Violinplot
+
+-   Baut auf Boxplot auf
+-   ZusÃ¤tzlich Informationen Ã¼ber Dichte der Daten
+-   Dichte wird Ã¼ber Kernel Methode berechnet.
+-   weiÃŸer Punkt - Median
+-   Je weiter die Ausdehnung, desto grÃ¶ÃŸer ist die Dichte an
+    dieser Stelle.
+
+<!-- -->
+
+    # Beispieldaten erzeugen
+    x <- rnorm(100)
+    y <- rnorm(100)
+
+Die Bibliothek `vioplot`
+------------------------
+
+    library(vioplot)
+    plot(x, y, xlim=c(-5,5), ylim=c(-5,5))
+    vioplot(x, col="tomato", horizontal=TRUE, at=-4, 
+            add=TRUE,lty=2, rectCol="gray")
+    vioplot(y, col="cyan", horizontal=FALSE, at=-4, 
+            add=TRUE,lty=2)
+
+`vioplot` - Das Ergebnis
+------------------------
+
+![](D:\GESIS\Workshops\Rinter.wiki\Intro_files/figure-markdown_strict/unnamed-chunk-24-1.png)
+
+Alternativen zum Boxplot
+------------------------
+
+    library(beanplot)
+    par(mfrow = c(1,2))
+    boxplot(count~spray,data=InsectSprays,col="blue")
+    beanplot(count~spray,data=InsectSprays,col="orange")
+
+![](D:\GESIS\Workshops\Rinter.wiki\Intro_files/figure-markdown_strict/unnamed-chunk-25-1.png)
+
+[CMYK Farbschema](https://www.r-bloggers.com/draw-figures-in-cmyk-mode-in-r/)
+-----------------------------------------------------------------------------
+
+    pdf("test.cmyk.pdf", colormodel='cmyk')
+    pie(1:10, col=1:10)
+    dev.off() 
+
+Aufgabe - einfache Grafiken
+---------------------------
+
+-   Laden Sie den Datensatz `VADeaths` und erzeugen Sie den folgenden
+    plot:
+
+![](D:\GESIS\Workshops\Rinter.wiki\Intro_files/figure-markdown_strict/unnamed-chunk-27-1.png)

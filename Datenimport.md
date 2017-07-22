@@ -1,224 +1,345 @@
-Datenimport
------------
+R ist eine Objekt-orientierte Sprache
+-------------------------------------
 
-![](https://github.com/Japhilko/IntroR/raw/master/2017/slides/figure/Datenimport.PNG)
+Vektoren und Zuweisungen
 
-Dateiformate in R
------------------
+-   R ist eine Objekt-orientierte Sprache
+-   `<-` ist der Zuweisungsoperator (Shortcut: "Alt" + "-")
 
--   Von R werden quelloffene, nicht-proprietäre Formate bevorzugt
--   Es können aber auch Formate von anderen Statistik Software Paketen
-    eingelesen werden
--   R-user speichern Objekte gerne in sog. Workspaces ab
--   Auch hier jedoch gilt: (fast) alles andere ist möglich
+<!-- -->
 
-Formate - base package
-----------------------
+    b <- c(1,2) # erzeugt ein Objekt mit den Zahlen 1 und 2
 
-R unterstützt von Haus aus schon einige wichtige Formate:
+-   Eine Funktion kann auf dieses Objekt angewendet werden:
 
--   CSV (Comma Separated Values): `read.csv()`
--   FWF (Fixed With Format): `read.fwf()`
--   Tab-getrennte Werte: `read.delim()`
+<!-- -->
 
-Datenimport leicht gemacht mit Rstudio
---------------------------------------
+    mean(b) # berechnet den Mittelwert
 
-![Import
-Button](https://i1.wp.com/thepracticalr.files.wordpress.com/2017/01/rstudio-old-import.png?w=456&ssl=1)
+    ## [1] 1.5
 
-CSV aus dem Web einladen
+Mit den folgenden Funktionen kÃ¶nnen wir etwas Ã¼ber die Eigenschaften
+des Objekts lernen:
+
+    length(b) # b hat die LÃ¤nge 2
+
+    ## [1] 2
+
+Objektstruktur - Datentypen
+---------------------------
+
+    str(b) # b ist ein numerischer Vektor
+
+    ##  num [1:2] 1 2
+
+-   mehr zu den [mÃ¶glichen
+    Datentypen](http://www.statmethods.net/management/typeconversion.html)
+    spÃ¤ter
+
+Funktionen im base-Paket
 ------------------------
 
--   Datensatz:
+<table>
+<thead>
+<tr class="header">
+<th align="left">Funktion</th>
+<th align="left">Bedeutung</th>
+<th align="left">Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">length()</td>
+<td align="left">LÃ¤nge</td>
+<td align="left">length(b)</td>
+</tr>
+<tr class="even">
+<td align="left">max()</td>
+<td align="left">Maximum</td>
+<td align="left">max(b)</td>
+</tr>
+<tr class="odd">
+<td align="left">min()</td>
+<td align="left">Minimum</td>
+<td align="left">min(b)</td>
+</tr>
+<tr class="even">
+<td align="left">sd()</td>
+<td align="left">Standardabweichung</td>
+<td align="left">sd(b)</td>
+</tr>
+<tr class="odd">
+<td align="left">var()</td>
+<td align="left">Varianz</td>
+<td align="left">var(b)</td>
+</tr>
+<tr class="even">
+<td align="left">mean()</td>
+<td align="left">Mittelwert</td>
+<td align="left">mean(b)</td>
+</tr>
+<tr class="odd">
+<td align="left">median()</td>
+<td align="left">Median</td>
+<td align="left">median(b)</td>
+</tr>
+</tbody>
+</table>
 
-<https://data.montgomerycountymd.gov/api/views/6rqk-pdub/rows.csv?accessType=DOWNLOAD>
+Diese Funktionen brauchen nur ein Argument.
 
--   [Datenimport mit
-    Rstudio](https://support.rstudio.com/hc/en-us/articles/218611977-Importing-Data-with-RStudio)
+Funktionen mit mehr Argumenten
+------------------------------
 
-![](https://github.com/Japhilko/RInterfaces/raw/master/slides/figure/ImportCSVPNG.PNG)
+Andere Funktionen brauchen mehr:
 
-Der Arbeitsspeicher
--------------------
+<table>
+<thead>
+<tr class="header">
+<th align="left">Argument</th>
+<th align="left">Bedeutung</th>
+<th align="left">Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">quantile()</td>
+<td align="left">90 % Quantile</td>
+<td align="left">quantile(b,.9)</td>
+</tr>
+<tr class="even">
+<td align="left">sample()</td>
+<td align="left">Stichprobe ziehen</td>
+<td align="left">sample(b,1)</td>
+</tr>
+</tbody>
+</table>
 
-So findet man heraus, in welchem Verzeichnis man sich gerade befindet
+Beispiel - Funktionen mit einem Argument
+----------------------------------------
 
-    getwd()
+    max(b)
 
-So kann man das Arbeitsverzeichnis ändern:
+    ## [1] 2
 
-Man erzeugt ein Objekt in dem man den Pfad abspeichert:
+    min(b)
 
-    main.path <- "C:/" # Beispiel für Windows
-    main.path <- "/users/Name/" # Beispiel für Mac
-    main.path <- "/home/user/" # Beispiel für Linux
+    ## [1] 1
 
-Und ändert dann den Pfad mit setwd()
+    sd(b)
 
-    setwd(main.path)
+    ## [1] 0.7071068
 
-Bei Windows ist es wichtig Slashs anstelle von Backslashs zu verwenden.
+    var(b)
 
-Alternative - Arbeitsspeicher
+    ## [1] 0.5
+
+Funktionen mit einem Argument
 -----------------------------
 
-![](https://github.com/Japhilko/IntroR/raw/master/2017/slides/figure/SetWD.png)
+    mean(b)
 
-Import von Excel-Daten
-----------------------
+    ## [1] 1.5
 
--   `library(foreign)` ist für den Import von fremden Datenformaten
-    nötig
--   Wenn Excel-Daten vorliegen - als .csv abspeichern
--   Dann kann `read.csv()` genutzt werden um die Daten einzulesen.
--   Bei Deutschen Daten kann es sein, dass man `read.csv2()` wegen der
-    Komma-Separierung braucht.
+    median(b)
 
-<!-- -->
+    ## [1] 1.5
 
-    library(foreign)
-    ?read.csv
-    ?read.csv2
+Funktionen mit mehr Argumenten
+------------------------------
 
-CSV Dateien einlesen
---------------------
+    quantile(b,.9)
 
-Zunächst muss das Arbeitsverzeichnis gesetzt werden, in dem sich die
-Daten befinden:
+    ## 90% 
+    ## 1.9
 
-    Dat <- read.csv("schuldaten_export.csv")
+    sample(b,1) 
 
-Wenn es sich um Deutsche Daten handelt:
+    ## [1] 2
 
-    Dat <- read.csv2("schuldaten_export.csv")
+[Ãœbersicht Befehle](http://cran.r-project.org/doc/manuals/R-intro.html)
+------------------------------------------------------------------------
 
-Das Paket `readr`
+<http://cran.r-project.org/doc/manuals/R-intro.html>
+
+![](https://github.com/Japhilko/IntroR/raw/master/2017/slides/figure/UebersichtBefehle.PNG)
+
+Aufgabe - Zuweisungen und Funktionen
+------------------------------------
+
+Erzeugt einen Vektor b mit den Zahlen von 1 bis 5 und berechnet...
+
+1.  den Mittelwert
+
+2.  die Varianz
+
+3.  die Standardabweichung
+
+4.  die quadratische Wurzel aus dem Mittelwert
+
+Verschiedene Datentypen
+-----------------------
+
+<table>
+<thead>
+<tr class="header">
+<th align="left">Datentyp</th>
+<th align="left">Beschreibung</th>
+<th align="left">Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">numeric</td>
+<td align="left">ganze und reele Zahlen</td>
+<td align="left"><code>5, 3.462</code></td>
+</tr>
+<tr class="even">
+<td align="left">logical</td>
+<td align="left">logische Werte</td>
+<td align="left"><code>FALSE, TRUE</code></td>
+</tr>
+<tr class="odd">
+<td align="left">character</td>
+<td align="left">Buchstaben und Zeichenfolgen</td>
+<td align="left"><code>&quot;Hallo&quot;</code></td>
+</tr>
+</tbody>
+</table>
+
+Quelle: [R. MÃ¼nnich und M.
+KnobelspieÃŸ](https://www.uni-trier.de/fileadmin/fb4/prof/VWL/FIN/Oekonometrie/PC-UEbung/Einfuehrung_in_R.pdf)
+(2007): EinfÃ¼hrung in das statistische Programmpaket R
+
+Verschiedene Datentypen
+-----------------------
+
+    b <- c(1,2) # numeric
+    log <- c(T,F) # logical
+    char <-c("A","b") # character
+    fac <- as.factor(c(1,2)) # factor
+
+Mit `str()` bekommt man den Objekttyp.
+
+    str(fac)
+
+    ##  Factor w/ 2 levels "1","2": 1 2
+
+Indizieren eines Vektors:
+-------------------------
+
+    A1 <- c(1,2,3,4)
+    A1
+
+    ## [1] 1 2 3 4
+
+    A1[1]
+
+    ## [1] 1
+
+    A1[4]
+
+    ## [1] 4
+
+    A1[1:3]
+
+    ## [1] 1 2 3
+
+    A1[-4]
+
+    ## [1] 1 2 3
+
+Logische Operatoren
+-------------------
+
+    # Ist 1 grÃ¶ÃŸer als 2?
+    1>2
+
+    ## [1] FALSE
+
+    1<2
+
+    ## [1] TRUE
+
+    1==2
+
+    ## [1] FALSE
+
+Sequenzen
+---------
+
+    # Sequenz von 1 bis 10
+    1:10
+
+    ##  [1]  1  2  3  4  5  6  7  8  9 10
+
+    # das gleiche Ergebnis
+    seq(1,10)
+
+    ##  [1]  1  2  3  4  5  6  7  8  9 10
+
+Weitere Sequenzen
 -----------------
 
-    install.packages("readr")
+    seq(-2,8,by=1.5)
 
-    library(readr)
+    ## [1] -2.0 -0.5  1.0  2.5  4.0  5.5  7.0
 
--   [`readr` auf dem Rstudio
-    Blogg](https://blog.rstudio.org/2015/10/28/readr-0-2-0/)
+    a <-seq(3,12,length=12)
+    a
 
-Import von Excel-Daten
-----------------------
+    ##  [1]  3.000000  3.818182  4.636364  5.454545  6.272727  7.090909  7.909091
+    ##  [8]  8.727273  9.545455 10.363636 11.181818 12.000000
 
--   `library(readr)` ist für den Import von fremden Datenformaten
-    hilfreich
--   Wenn Excel-Daten vorliegen - als .csv abspeichern
+    b <- seq(to=5,length=12,by=0.2)
+    b
 
-<!-- -->
+    ##  [1] 2.8 3.0 3.2 3.4 3.6 3.8 4.0 4.2 4.4 4.6 4.8 5.0
 
-    url <- "https://raw.githubusercontent.com/Japhilko/
-    GeoData/master/2015/data/whcSites.csv"
+Reihenfolge von Argumenten
+--------------------------
 
-    whcSites <- read.csv(url) 
+    1:10
 
-Der Beispieldatensatz
----------------------
+    ##  [1]  1  2  3  4  5  6  7  8  9 10
 
-    head(data.frame(whcSites$name_en,whcSites$category))
+    seq(1,10,1)
 
-    ##                                                      whcSites.name_en
-    ## 1 Cultural Landscape and Archaeological Remains of the Bamiyan Valley
-    ## 2                           Minaret and Archaeological Remains of Jam
-    ## 3                          Historic Centres of Berat and Gjirokastra 
-    ## 4                                                             Butrint
-    ## 5                                             Al Qal'a of Beni Hammad
-    ## 6                                                        M'Zab Valley
-    ##   whcSites.category
-    ## 1          Cultural
-    ## 2          Cultural
-    ## 3          Cultural
-    ## 4          Cultural
-    ## 5          Cultural
-    ## 6          Cultural
+    ##  [1]  1  2  3  4  5  6  7  8  9 10
 
-Das Paket `haven`
------------------
+    seq(length=10,from=1,by=1)
 
-> Import and Export 'SPSS', 'Stata' and 'SAS' Files
+    ##  [1]  1  2  3  4  5  6  7  8  9 10
 
-    install.packages("haven")
+Wiederholungen
+--------------
 
-    library(haven)
+    # wiederhole 1 10 mal
+    rep(1,10)
 
--   [Das R-Paket `haven` auf dem Rstudio
-    Blogg](https://blog.rstudio.org/2016/10/04/haven-1-0-0/)
+    ##  [1] 1 1 1 1 1 1 1 1 1 1
 
-SPSS Dateien einlesen
----------------------
+    rep("A",10)
 
--   Zunächst muss wieder der Pfad zum Arbeitsverzeichnis angeben werden.
--   SPSS-Dateien können auch direkt aus dem Internet geladen werden:
+    ##  [1] "A" "A" "A" "A" "A" "A" "A" "A" "A" "A"
+
+Die Funktion paste
+------------------
+
+    ?paste
+
+    paste(1:4)
+
+    ## [1] "1" "2" "3" "4"
+
+    paste("A", 1:6, sep = "")
+
+    ## [1] "A1" "A2" "A3" "A4" "A5" "A6"
+
+-   Ein weiteres Beispiel:
 
 <!-- -->
 
-    library(haven)
-    mtcars <- read_sav(
-    "https://github.com/Japhilko/RInterfaces/raw/master/
-    data/mtcars.sav")
+    paste0("A", 1:6)
 
-`foreign` kann ebenfalls zum Import genutzt werden
---------------------------------------------------
-
-    library(foreign)
-    link<- "http://www.statistik.at/web_de/static/
-    mz_2013_sds_-_datensatz_080469.sav"
-
-    ?read.spss
-    Dat <- read.spss(link,to.data.frame=T)
-
-stata Dateien einlesen
-----------------------
-
-    library(haven)
-    oecd <- read_dta("https://github.com/Japhilko/IntroR/
-                     raw/master/2017/data/oecd.dta")
-
--   Einführung in Import mit R
-    ([is.R](http://is-r.tumblr.com/post/37181850668/reading-writing-stata-dta-files-with-foreign))
-
-[Das Paket `rio`](https://cran.r-project.org/web/packages/rio/vignettes/rio.html)
----------------------------------------------------------------------------------
-
-    install.packages("rio")
-
-    library("rio")
-    x <- import("mtcars.csv")
-    y <- import("mtcars.rds")
-    z <- import("mtcars.dta")
-
--   [rio: A Swiss-Army Knife for Data
-    I/O](https://cran.r-project.org/web/packages/rio/README.html)
-
-Datenmanagement ähnlich wie in SPSS oder Stata
-----------------------------------------------
-
-    install.packages("Rz")
-    library(Rz)
-
-[Weitere Alternative Rcmdr](https://cran.r-project.org/web/packages/Rcmdr/index.html)
--------------------------------------------------------------------------------------
-
-    install.packages("Rcmdr")
-
--   [Funktioniert auch mit Rstudio](http://www.rcommander.com/)
-
-<!-- -->
-
-    library(Rcmdr)
-
-![](https://github.com/Japhilko/IntroR/raw/master/2017/slides/figure/Rcommander.PNG)
-
-Aufgabe
--------
-
--   Gehen Sie auf meine Github Seite
-
-<https://github.com/Japhilko/RSocialScience/tree/master/data>
-
--   Importieren Sie den Datensatz `GPanel.dta`
+    ## [1] "A1" "A2" "A3" "A4" "A5" "A6"
